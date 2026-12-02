@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Smarty compiled templates (runtime)
+**/templates_c/*
+!**/templates_c/.gitkeep
+
+# Runtime uploads
+LEAF_Request_Portal/UPLOADS/*
+!LEAF_Request_Portal/UPLOADS/index.html
+LEAF_Nexus/UPLOADS/*
+!LEAF_Nexus/UPLOADS/index.html
+LEAF_Request_Portal/UPLOADS_test*
+/uploads/
+/parsed_output/
+
+# Local TLS material (generate locally, see docker/env_files/CERTS.md)
+docker/env_files/*.key
+docker/env_files/*.pem
+
+.DS_Store

@@ -1,0 +1,1077 @@
+@use 'sass:color';
+@use '../common/LEAF_Vue_Dialog__Common.scss' as *;
+
+nav#top-menu-nav {
+    width: 100%;
+    ul {
+        @include flexcenter;
+        justify-content: flex-start;
+        color: $charcoal;
+        background-color: $lt_cyan;
+        box-shadow: 1px 1px 2px 1px rgba(0,0,20,0.4);
+        border-radius: 3px;
+        position: relative;
+        z-index: 10;
+        margin-bottom: 1rem;
+    }
+    li {
+        @include flexcenter;
+        position: relative;
+        height: 32px;
+        font-size: 14px;
+        font-weight: bolder;
+        &:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            display: block;
+            height: 50%;
+            border-radius: 2px;
+            width: 2px;
+            background-color: black;
+        };
+        button, a {
+            margin: 0;
+            padding: 2px 0.625rem 2px 0.5rem !important;
+            @include flexcenter;
+            position: relative;
+            background-color: inherit;
+            text-decoration: inherit;
+            color: inherit;
+            width: 100%;
+            height: 100%;
+            border: 2px solid transparent;
+            &:hover, &:focus, &:active {
+                border: 2px solid $LEAF_CSS_outline;
+                outline: none !important;
+                background-color: $base_navy;
+                color: white;
+            }
+        }
+    }
+}
+
+#page_breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+}
+
+
+
+#restore_fields_view {
+    button[id$="_getExcel"] {
+        font-size: 1rem;
+        display: flex;
+        gap: 4px;
+        align-items: center;
+    }
+    table {
+        position: relative;
+        width: 100%;
+        background-color: white;
+        border-collapse: collapse;
+        border: 1px solid $charcoal;
+        border-radius: 2px;
+        margin: 2rem 0;
+        border-collapse: separate;
+        border-spacing: 0;
+
+        th {
+            padding: 0;
+            background-color: $charcoal;
+            color: white;
+            border: 1px solid black;
+            button {
+                position: relative;
+                color: inherit;
+                width: 100%;
+                height: 100%;
+                padding: 0.25rem 1.375rem 0.25rem 0.5rem !important;
+                background-color: transparent;
+                border: 0;
+                span {
+                    position: absolute;
+                    font-size: 0.75rem;
+                    right: 0.375rem;
+                }
+            }
+        }
+        td {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid $charcoal;
+            max-width: 300px;
+            //field name and input format
+            &:nth-child(3), &:nth-child(4) {
+                word-break: break-word;
+            }
+        }
+    }
+}
+
+#form_browser_tables {
+    margin-top: 2rem;
+    h3 {
+        color: black;
+    }
+    table {
+        width: 100%;
+        background-color: white;
+        border-collapse: collapse;
+        border: 1px solid $charcoal;
+        border-radius: 2px;
+        margin-bottom: 2rem;
+
+        td,th {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid $charcoal;
+
+            a {
+                padding: 0.25rem 0.5rem;
+                display: flex;
+                height: 100%;
+                align-items: center;
+                color: inherit;
+                border: 2px solid transparent;
+                &:hover, &:focus, &:active {
+                    background-color: $lt_cyan;
+                    border: 2px solid $LEAF_CSS_outline !important;
+                }
+            }
+        }
+        td.form-name {
+            padding: 0;
+        }
+        th {
+            background-color: $charcoal;
+            color: white;
+            border: 1px solid black;
+        }
+        tr:not(.header-row) {
+            color: black;
+            border-bottom: 1px solid $charcoal;
+        }
+        tr.sub-row {
+            color: #333;
+            background-color: #f6f6ff;
+            font-size: 85%;
+            .form-name {
+                padding-left: 0.75rem;
+            }
+        }
+        .need-to-know-enabled {
+            @include flexcenter;
+            color: #c00;
+            font-size: 12px;
+        }
+    }
+}
+
+/* orgchart selector fixes */
+div[class$="SelectorBorder"] {
+    display: flex;
+    div {
+        @include flexcenter;
+    }
+    input {
+        width: 100%;
+        border: 1px solid #bbb;
+    }
+}
+table[class$="SelectorTable"] th {
+    color: $charcoal;
+}
+
+
+#advanced_options_dialog_content {
+    min-height: 50px;
+    fieldset {
+        min-width: 700px;
+        padding: 0.5em;
+        margin: 0;
+        table.table {
+            border-collapse: collapse;
+            margin: 0;
+            width: 100%;
+        }
+        > div.save_code {
+            display:flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            img {
+                width:16px;
+                height: 16px;
+            }
+        }
+    }
+}
+
+
+#indicator-editing-dialog-content {
+    > div {
+        margin-bottom: 2rem;
+    }
+    button {
+        font-size:  80%;
+    }
+    input, select {
+        min-height: 24px;
+    }
+    #name:not(.trumbowyg-textarea) {
+        width: 100%;
+        margin-bottom: 0.4rem;
+        padding: 0.2rem 0.4rem;
+        display:block;
+    }
+    #description, #indicatorType, #defaultValue, #indicatorMultiAnswer {
+        width: 100%;
+        max-width: 100%;
+    }
+    #formatDetails {
+        margin: 0.5rem 0;
+    }
+    #indicator-editing-attributes {
+        position: relative;
+        margin-top: 1.5rem;
+        padding: 0;
+        min-width: -moz-fit-content;
+        min-width: fit-content;
+
+        .attribute-row {
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-start;
+            margin: 1rem 0;
+        }
+        #archived-warning, #deletion-warning, #inWorkflow-warning {
+            position: absolute;
+            right: 0;
+            top: 0;
+            color: $attention;
+            font-size: 90%;
+        }
+        #indicatorPrivileges {
+            line-height: 1.4;
+        }
+        label:has(input:disabled) {
+            color: #999 !important;
+            cursor: not-allowed;
+        }
+    }
+    #input-format {
+        #format-inWorkflow-warning {
+            position: absolute;
+            left: 110px;
+            top: 290px;
+            color: $attention;
+            font-size: 90%;
+        }
+    }
+
+    div.cell {
+        width: 200px;
+        min-width: 200px;
+        text-align: center;
+        border: 1px grey solid;
+        padding: 10px;
+        vertical-align: top;
+        display: table-cell;
+
+        span.columnNumber {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: bolder;
+        }
+        input, select {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+
+#edit-properties-panel {
+    padding: 0;
+    position: relative;
+    display: flex;
+    margin-bottom: 0.75rem;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 1px 1px 2px 1px rgba(0,0,20,0.4);
+    overflow: hidden;
+
+    > div {
+        min-width: 400px;
+        padding: 0.75rem;
+        display: flex;
+        flex-direction:column;
+        width: 50%;
+    }
+
+    input, select {
+        border: 1px inset #dde;
+        border-radius: 2px;
+        line-height: normal;
+        min-height: 24px;
+    }
+    input {
+        padding-left: 0.4em;
+    }
+
+    #edit-properties-description {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        align-self: center;
+        border-right: 1px solid $charcoal;
+        min-width: 400px;
+        #categoryName {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        textarea {
+            width: 100%;
+            height: 100%;
+            padding: 0.2rem 0.5rem;
+            border: 1px inset #dde;
+            border-radius: 2px;
+            resize: none;
+        }
+        span {
+            margin-left: auto;
+            font-size:80%;
+            align-self:flex-end;
+        }
+    }
+    .form-id {
+        position: absolute;
+        right: 0.75rem;
+        bottom: 1px;
+        font-size: 0.75rem;
+    }
+    #editFormPermissions:hover, #editFormPermissions:focus,#editFormPermissions:active span {
+        color: white;
+    }
+    .panel-properties {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        display: flex;
+        margin-top: 1rem;
+        height: 100%;
+        input, select {
+            margin-left: 3px;
+        }
+        input[type="number"] {
+            width: 50px;
+        }
+        label {
+            margin-bottom: 0;
+        }
+        #workflow_info {
+            display:flex;gap:2px;
+            align-items: center;
+            #view_workflow {
+                font-size: 14px;
+                height: 26px;
+                text-decoration: underline;
+            }
+        }
+    }
+}
+#form_properties_last_update {
+    color: $base_navy;
+    font-size: 90%;
+    background-color: transparent;
+    border: 2px solid transparent;
+}
+
+/* Form History modal */
+#history-slice td {
+    font-size: 14px !important;
+}
+#history-page-buttons button#next, #history-slice button#prev {
+    width: 135px;
+}
+
+
+
+
+#form_index_and_editing {
+    display: flex;
+    gap: 1rem;
+}
+
+#form_index_display {
+    margin-top: 0.5625rem; //matches drag-drop spacer for top of form area
+    position: relative;
+    padding: 0.875rem 0.75rem;
+    width: 330px;
+    flex: 0 0 330px;
+    align-self:flex-start;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 1px 1px 2px 1px rgba(0,0,20,0.4);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    button.preview {
+        width: 134px;
+        margin-bottom: 1rem;
+    }
+
+    /* form menu list preview */
+    ul li.form_menu_preview {
+        padding: 0.5rem 0;
+        &:not(:last-child) {
+            border-bottom: 1px solid $BG_Pearl;
+        }
+    }
+
+    /* lists for main and stapled forms  */
+    ul[id^="layoutFormRecords_"] > li {
+        min-height: 46px;
+        border: 2px solid #f0f0f0;
+        border-radius: 2px;
+        &:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+        button.layout-listitem {
+            padding: 0.25rem;
+            display: flex;
+            justify-content: flex-start;
+            width: 100%;
+            height: 46px;
+            border: 0;
+            background-clip: padding-box;
+            overflow: hidden;
+            border-radius: 0;
+            padding: 0 0.5rem;
+            color: $charcoal;
+            background-color: $BG_Pearl;
+        }
+        /* button for the selected form */
+        &.selected button.layout-listitem {
+            color: white;
+            background-color: $base-navy;
+            cursor: default;
+        }
+    }
+
+    /* lists for internal forms */
+    div.internal_forms {
+        padding: 0.75rem;
+        padding-top: 0;
+    }
+    ul[id^="internalFormRecords_"] {
+        border-left: 4px solid $BG_Pearl;
+        padding-top: 0.75rem;
+
+        > li  {
+            &:not(:last-child) {
+                margin-bottom: 0.5rem;
+            }
+            button {
+                padding: 0.25rem;
+                display: flex;
+                justify-content: flex-start;
+                width: 100%;
+                height: 46px;
+                overflow: hidden;
+                border: 2px solid transparent;
+                border-radius: 1px;
+                &:not(#addInternalUse) {
+                    background-color: $BG_Pearl;
+                    &.selected {
+                        cursor: auto;
+                        color:white;
+                        background-color: $base-navy;
+                        border: 2px solid $LEAF_CSS_outline;
+                    }
+                }
+                &:hover, &:focus, &:active {
+                    border: 2px solid $LEAF_CSS_outline;
+                    outline: none !important;
+                }
+            }
+        }
+    }
+    button#indicator_toolbar_toggle,
+    button[id^="addInternalUse_"],
+    button[id^="addStaple_"] {
+        margin-bottom: 1rem;
+        height: 2.25rem;
+        width: 100%;
+        border: 2px solid $base-navy;
+        justify-content: flex-start;
+    }
+}
+
+
+/* form editing and entry */
+#form_entry_and_preview {
+    position: relative;
+    top: 0;
+    display:flex;
+    flex-direction: column;
+    align-self: flex-start;
+    width: 100%;
+    min-width: 420px;
+    padding: 0;
+    background-color: transparent;
+    border-radius: 4px;
+
+    /* styling specific to Drag-Drop area for focused form */
+    ul[id^="base_drop_area"] {
+        ul.form-index-listing-ul {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background-clip: content-box;
+        }
+        li[id^="index_listing_"] {
+            margin: 0.5rem 0;
+            border-radius: 4px;
+            border: 1px solid #c1c1c1;
+            border-right:0;
+            box-shadow: 1px 1px 2px 1px rgba(0,0,20,0.3);
+            transition: box-shadow 0.5s ease, margin 0.4s ease;
+            &:hover {
+                box-shadow: 1px 1px 8px 4px rgba(0,0,20,0.3);
+            }
+            &:first-child {
+                margin-top: 0.675rem;
+            }
+            &:last-child {
+                margin-bottom: 0.675rem;
+            }
+            .move_question_container {
+                @include flexcenter;
+                position: absolute;
+                width: 1.5rem;
+                left: 0;
+                top: 0;
+                flex-direction: column;
+
+                div.drag_question_handle {
+                    cursor: grab;
+                    background-color: #f0f0f0;
+                    border-radius: 4px 0 0 0;
+                    height: 70px;
+                    width: 100%;
+                    left: 0;
+                    top: 0;
+                    &:hover, &:active {
+                        outline: 2px solid #20a0f0;
+                    }
+                    .icon_drag {
+                        opacity: 0.4;
+                        font-size: 16px;
+                        display: flex;
+                        justify-content: center;
+                    }
+                }
+                .click_to_move_options {
+                    opacity: 0;
+                    &.click_buttons_visible {
+                        opacity: 1;
+
+                        .icon_move {
+                            cursor: pointer;
+                        }
+                    }
+                }
+                .icon_move {
+                    @include flexcenter;
+                    cursor: auto;
+                    width: 0;
+                    height: 0;
+                    padding: 0;
+                    background-color: transparent;
+                    border: 9px solid transparent;
+                    &.up {
+                        margin-top: 0.375rem;
+                        border-bottom: 18px solid $BG-DarkNavy;
+                        border-top: 2px;
+                        &:disabled {
+                            cursor: auto;
+                            border-bottom: 18px solid gray;
+                        }
+                        &:hover, &:focus, &:active {
+                            outline: none !important;
+                            &:not(:disabled) {
+                                border-bottom: 18px solid $USWDS_Cyan;
+                            }
+                        }
+                    }
+                    &.down {
+                        margin-top: 0.625rem;
+                        border-top: 18px solid $BG-DarkNavy;
+                        border-bottom: 2px;
+                        &:disabled {
+                            cursor: auto;
+                            border-top: 18px solid gray;
+                        }
+                        &:hover, &:focus, &:active {
+                            outline: none !important;
+                            &:not(:disabled) {
+                                border-top: 18px solid $USWDS_Cyan;
+                            }
+                        }
+                    }
+                }
+            }
+            ul[id^="drop_area_parent_"] li.is_being_dragged {
+                margin-right:0.5rem;
+            }
+        }
+        > li { //form sections
+            margin-bottom: 1.25rem;
+            &:first-child {
+                margin-top: 0.5rem;
+            }
+        }
+    }
+
+
+    /* page number display */
+    .form_page {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: white;
+        background-color: black;
+        font-size: 1.5rem;
+        height: 2.25rem;
+        padding: 0.2em 9px;
+        border-radius: 3px;
+        margin-right: 0.4rem;
+    }
+
+    div.printformblock {
+        height:auto;
+        position: relative;
+        break-inside: avoid;
+        height: auto;
+        max-height: none;
+
+        div.printResponse {
+            position: relative;
+            padding: 0;
+            padding-left: 1.5rem;
+            float: none; /* style.css style collision */
+            border-radius: 4px;
+            background-color: white;
+            &.form-header, &.preview.form-header {
+                border-top: 0.3125rem solid black;
+                > .form_editing_area {
+                    border-radius: 4px;
+                }
+            }
+            &.preview.form-header > ul {
+                padding: 0.5em;
+            }
+            &.preview.form-header li[id^="index_listing_"] {
+                margin: 0;
+                border: 0;
+                box-shadow: none;
+                transition: none;
+            }
+            &.preview {
+                border: 0;
+                padding-left: 0;
+            }
+        }
+    }
+
+    #blank_section_preview {
+        margin-top: 0.5rem;
+        background-color: white;
+        border-radius: 4px;
+        padding: 0.75rem;
+        box-shadow: 1px 1px 2px 1px rgba(0,0,20,0.4);
+        button {
+            border: 2px dashed color.scale($BG_Pearl, $lightness: -15%);
+            width: 100%;
+            height: 2rem;
+        }
+    }
+    button.new_section_question {
+        height: 2rem;
+        width: 100%;
+        border: 2px dashed color.scale($BG_Pearl, $lightness: -15%);
+    }
+
+    /* wraps each form question. */
+    .form_editing_area {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 0.25rem;
+        background-color: white;
+        /* 1st section (name and toolbar) of editing_area */
+        .name_and_toolbar {
+            width: 100%;
+            &.form-header {
+                font-weight:  bolder;
+                background-color: #e0e0e0;
+                border-radius: 0;
+                .indicator-name-preview {
+                    padding: 0.5em;
+                }
+            }
+            &:not(.preview) {
+                min-height: 60px;
+            }
+            button:not(.icon_move) {
+                border: 1px solid $LtNavy;
+                &:hover, &:focus, &:active {
+                    border: 1px solid $LEAF_CSS_outline !important;
+                    outline: 1px solid $LEAF_CSS_outline;
+                }
+            }
+        }
+        .indicator-name-preview {
+            padding: 0.25rem 0.25rem 0.75rem 0.5rem;
+            width: 100%;
+            .required-sensitive {
+                color: $attention;
+                margin-left: 0.4em;
+            }
+            ul { //reset these for the indicator name section
+                list-style-type: disc;
+                padding-inline-start: 40px;
+            }
+        }
+        div[id^="form_editing_toolbar_"] {
+            float: right;
+            margin-left: 0.25rem;
+            padding: 0.25rem;
+            border-radius: 3px;
+            display: flex;
+            flex-direction:column;
+            align-items: stretch;
+            font-size: 90%;
+            gap: 3px 2px;
+            > div {
+                display: flex;
+                align-items: center;
+                gap: 4px 5px;
+                min-width: 260px;
+            }
+            button {
+                padding: 4px;
+                font-weight: normal;
+            }
+            img {
+                width:16px;
+                height:16px;
+            }
+        }
+        /* 2nd section of editing_area (format preview) */
+        .format_preview {
+            padding: 0.5rem 0.25rem 0.75rem 0.5rem;
+            min-height: 50px;
+            .text_input_preview {
+                display: inline-block;
+                width: 75%;
+                font-size: 1.3em;
+                font-family: monospace;
+                background-color: white;
+                border: 1px solid gray;
+                padding: 0.25em;
+            }
+            .textarea_input_preview {
+                width: 75%;
+                padding: 0.5em;
+                font-size: 1.3em;
+                font-family: monospace;
+            }
+            div[id*="textarea_format_button_"], .trumbowyg-box, .choices, fieldset {
+                width: 75%;
+            }
+            .trumbowyg-box {
+                margin-left: 0;
+            }
+            div.tableinput { /* fixes for grid tables */
+                overflow-x: auto;
+                max-width: 900px;
+            }
+            .employeeSelectorInput, .groupSelectorInput, .positionSelectorInput {
+                margin-bottom: 0.5em;
+                width: 75%;
+            }
+            div[class*="SelectorBorder"] {
+                background-color: transparent;
+            }
+            tr[class*="Selector"]:hover {
+                background-color: #e1f3f8;
+            }
+        }
+    }
+}
+
+
+/* ifthen dialog */
+#condition_editor_dialog_content {
+    min-width: 700px;
+    max-width: 900px;
+    margin: auto;
+    background-color: white;
+    #ifthen_deletion_dialog {
+        margin-bottom: -0.75rem;
+        .options {
+            display: flex;
+            justify-content:
+            space-between; margin-top: 2rem;
+            button {
+                width: 120px;
+            }
+        }
+    }
+    #savedConditionsLists {
+        padding-bottom: 0.5em;
+        ul {
+            margin-bottom: 1rem;
+        }
+        button.btn_remove_condition, button.btn_edit_condition {
+            min-width: 32px;
+            min-height: 32px;
+            color: $charcoal;
+            background-color: transparent;
+            outline: 2px solid transparent;
+            border: 1px outset $base-navy;
+            box-shadow: 1px 1px 6px rgba(0, 0, 25, 0.25);
+            padding: 0.25rem;
+            &:hover, &:focus, &:active {
+                outline: 2px solid $LEAF_CSS_outline !important;
+            }
+        }
+    }
+    #condition_editor_inputs > div {
+        padding: 1rem 0;
+        .choices__inner {
+            width: 100%;
+            max-width: 700px;
+        }
+        &#condition_preview {
+            display: block;
+            letter-spacing: 0.25px;
+            line-height: 1.4;
+            max-width: 700px;
+            margin: 0.5rem 0 1.5rem 0;
+            ul#parentTriggerList {
+                list-style-type: disc;
+                padding: 0.5rem 1.5rem;
+                li {
+                    display: list-item;
+                }
+            }
+        }
+    }
+    #if-then-setup {
+        display: flex;
+        max-width: 700px;
+        gap: 0.75rem;
+        align-items: center;
+        min-height: 60px;
+        padding-bottom: 0;
+        > select, #parent_choices_wrapper, input {
+            width: 35%;
+            margin: 0;
+        }
+        #operator_select {
+            width: 25%;
+        }
+        > select, > input, .crosswalks select {
+            padding: 0.25rem;
+            border-radius: 2px;
+        }
+        > input {
+            padding: 0.25rem 0.5rem;
+        }
+        > div.crosswalks {
+            display:flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            max-width:600px;
+        }
+        .choices__inner {
+            max-width: 300px;
+        }
+        #parent_choices_wrapper .choices__list--dropdown .choices__item--selectable  {
+            overflow-wrap: normal;
+            word-break: break-word;
+        }
+    }
+    #outcome-editor {
+        max-width: 700px;
+        > select, > input {
+            padding: 0.25rem;
+            border-radius: 2px;
+        }
+        > input {
+            padding: 0.25rem 0.5rem;
+        }
+    }
+
+    select, input:not(.choices__input) {
+        font-size: 1rem;
+        text-overflow: ellipsis;
+        width: 100%;
+
+        &:not(:last-child) {
+            margin-bottom: 1em;
+        }
+    }
+
+    li.savedConditionsCard {
+        display: flex;
+        align-items: flex-end;
+        margin-top: 0.25rem;
+        margin-bottom: 0.625rem;
+        border-bottom: 1px solid $charcoal;
+        gap: 1rem;
+        max-width: 700px;
+    }
+    div.itemSavedConditions {
+        display: block;
+        width: 100%;
+        text-align: left;
+        font-weight: normal;
+        padding: 6px;
+        white-space: normal;
+        max-width: 700px;
+        overflow: hidden;
+        transition: box-shadow 0.1s ease;
+
+        &.isOrphan {
+            background-color: #d8d8d8;
+            color: black;
+            border: 1px solid black;
+        }
+    }
+    button.btn-confirm.new {
+        padding: 0.5rem;
+    }
+    .changesDetected {
+        color: #c80000;
+    }
+    .selectedConditionEdit .changesDetected,
+    button.itemSavedConditions:hover .changesDetected,
+    button.itemSavedConditions:focus .changesDetected,
+    button.itemSavedConditions:active .changesDetected {
+        color: white;
+    }
+    button.selectedConditionEdit {
+        color: white;
+        border: 1px outset $base-navy !important;
+        background-color: $base-navy;
+        box-shadow: 0px 0px 2px rgba(0, 0, 25, 0.75);
+    }
+    .btn_remove_condition {
+        background-color: #922;
+        border: 1px solid #922;
+        color: white;
+    }
+    .btn_remove_condition:hover, .btn_remove_condition:active, .btn_remove_condition:focus {
+        border: 1px solid black !important;
+        background-color: #600;
+    }
+    .ifthen_label {
+        font-weight: bolder;
+        color: $base_navy;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    #leaf_dialog_content {
+        min-width: 400px;
+    }
+    #vue-formeditor-app {
+        min-width: 400px;
+        > div {
+            flex-direction: column;
+        }
+        #vue_app_main > section {
+            margin: 0;
+            padding: 0;
+        }
+        nav#top-menu-nav {
+            width: 100%;
+            ul {
+                flex-direction: column;
+                height: fit-content;
+                li {
+                    width: 100%;
+                    height:fit-content;
+                    flex-direction: column;
+                    &::after {
+                        content: '';
+                        background-color: transparent;
+                    }
+                    button, a {
+                        height: 36px;
+                        padding: 0;
+                        border-radius: 0;
+                        justify-content: center !important;
+                        span {
+                            margin-left: 10px;
+                        }
+                    }
+                }
+            }
+        }
+        #secure_forms_info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        #edit-properties-panel {
+            flex-direction: column;
+            border-radius: 0;
+            > div {
+                width: 100%;
+            }
+            #edit-properties-description {
+                border-right: 0;
+                border-bottom: 1px solid $charcoal;
+            }
+        }
+        #internalFormRecordsDisplay {
+            min-width: 100%;
+        }
+        #form_index_and_editing {
+            flex-direction: column;
+            gap: 1.25rem;
+            > div {
+                border-radius: 0;
+            }
+            #form_index_display {
+                width: 100%;
+                flex: 0 0 100%;
+            }
+            .tableinput {
+                max-width: 580px;
+            }
+        }
+    }
+    #condition_editor_dialog_content {
+        width: 100%;
+        min-width: 400px;
+        border: 0;
+        div#if-then-setup {
+            flex-direction: column;
+            align-items: flex-start;
+            > select, #operator_select, #numeric_comparison, #parent_choices_wrapper {
+                width: 100%;
+            }
+            .choices__inner {
+                max-width: 100%;
+            }
+        }
+    }
+}
